@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <meta name="description" content="Apex Web Studio builds high-converting websites for food businesses. Stop relying on DMs, start scaling.">
+    <meta property="og:title" content="Apex Web Studio | High-Performance Food Brand Websites">
+    <meta property="og:description" content="Get a professional website with direct WhatsApp ordering. High speed, zero commission.">
+    <meta property="og:image" content="https://i.ibb.co/WvsjLNZN/logo.png">
+    <meta property="og:type" content="website">
+
+    <title>Apex Web Studio | Premium Websites for Food Brands</title>
+    
+    <link rel="icon" href="https://i.ibb.co/WvsjLNZN/logo.png">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --bg-color: #0a0a0a; /* 1️⃣ Dark premium theme */
+            --surface: #141414;
+            --text-main: #ffffff;
+            --text-light: #999999;
+            --accent: #00ff88; /* 1️⃣ Green accent color */
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
+        html { scroll-behavior: smooth; }
+        body { background-color: var(--bg-color); color: var(--text-main); line-height: 1.6; overflow-x: hidden; width: 100%; }
+        
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+        section { padding: 100px 0; border: none; width: 100%; } 
+
+        /* 3️⃣ STICKY NAVBAR */
+        nav { 
+            display: flex; justify-content: space-between; align-items: center; 
+            padding: 10px 0; 
+            position: sticky; top: 0; background-color: rgba(10, 10, 10, 0.9); z-index: 1000;
+            backdrop-filter: blur(15px); border-bottom: 1px solid #222;
+            min-height: 180px !important; 
+        }
+
+        .logo { display: flex; align-items: center; height: 100% !important; text-decoration: none; }
+        .logo img { height: 160px !important; width: auto !important; object-fit: contain; display: block; }
+
+        .nav-links { display: flex; gap: 30px; }
+        .nav-links a { color: var(--text-main); text-decoration: none; font-weight: 600; transition: 0.3s; }
+        .nav-links a:hover { color: var(--accent); }
+
+        .btn { padding: 14px 32px; font-weight: 600; border-radius: 4px; text-decoration: none; display: inline-flex; transition: 0.3s; cursor: pointer; border: none; align-items: center; justify-content: center; text-align: center; }
+        .btn-primary { background-color: var(--accent); color: var(--bg-color); }
+        .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 5px 20px rgba(0, 255, 136, 0.4); }
+        .btn-secondary { background-color: transparent; border: 2px solid var(--text-main); color: var(--text-main); }
+        .btn-secondary:hover { border-color: var(--accent); color: var(--accent); }
+
+        /* 2️⃣ STRONG HERO SECTION */
+        .hero { padding: 80px 0 100px; }
+        .hero h1 { font-size: 4.5rem; font-weight: 800; line-height: 1.1; margin-bottom: 25px; letter-spacing: -2px; }
+        .hero p { font-size: 1.4rem; color: var(--text-light); max-width: 750px; margin-bottom: 30px; }
+        .trust-badge { color: var(--accent); font-size: 1.1rem; font-weight: 600; margin-bottom: 40px; display: flex; align-items: center; gap: 10px; }
+        .hero-btns { display: flex; gap: 20px; }
+
+        /* 6️⃣ SERVICES SECTION */
+        .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
+        .service-card { padding: 50px 40px; background: var(--surface); border-radius: 8px; transition: 0.3s; }
+        .service-card:hover { transform: translateY(-10px); }
+        .service-card i { font-size: 3rem; color: var(--accent); margin-bottom: 25px; }
+
+        /* 7️⃣ PORTFOLIO SECTION */
+        .portfolio-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(400px, 1fr)); gap: 40px; }
+        .portfolio-card { background: var(--surface); border-radius: 8px; overflow: hidden; transition: 0.3s; }
+        .portfolio-card:hover { transform: translateY(-5px); box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
+        .portfolio-img { height: 280px; overflow: hidden; background: #222; }
+        .portfolio-img img { width: 100%; height: 100%; object-fit: cover; transition: 0.5s; opacity: 0.9; }
+        .portfolio-card:hover img { transform: scale(1.08); opacity: 1; }
+        .portfolio-info { padding: 30px; }
+        .portfolio-link { color: var(--accent); text-decoration: none; font-weight: 800; text-transform: uppercase; font-size: 0.9rem; border-bottom: 2px solid transparent; transition: 0.3s; }
+        .portfolio-link:hover { border-bottom: 2px solid var(--accent); }
+
+        /* 8️⃣ PROCESS SECTION */
+        .process-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; }
+        .step-num { font-size: 4rem; font-weight: 800; color: #222; line-height: 1; margin-bottom: 20px; }
+
+        /* 9️⃣ PRICING SECTION & COUPON */
+        .pricing-grid { max-width: 500px; margin: 0 auto; width: 100%; }
+        .price-card { background: var(--surface); padding: 60px 40px; border-radius: 8px; text-align: center; border: 1px solid var(--accent); position: relative; }
+        .price { font-size: 4.5rem; font-weight: 800; margin: 20px 0; line-height: 1; }
+        #old-price { text-decoration: line-through; color: #555; font-size: 1.8rem; display: none; }
+        .coupon-box { margin-top: 40px; text-align: left; border-top: 1px dashed #333; padding-top: 30px; }
+        .input-group { display: flex; flex-direction: column; gap: 15px; }
+        .coupon-input { width: 100%; background: #000; border: 1px solid #333; color: #fff; padding: 15px; border-radius: 4px; text-transform: uppercase; font-weight: 800; font-size: 1.1rem; outline: none; }
+
+        /* 5️⃣ FLOATING WHATSAPP BUTTON */
+        .floating-wa { position: fixed; bottom: 30px; right: 25px; background: #25d366; color: #fff; width: 65px; height: 65px; border-radius: 50%; display: flex; justify-content: center; align-items: center; font-size: 2.2rem; z-index: 1000; text-decoration: none; box-shadow: 0 10px 25px rgba(0,0,0,0.5); transition: 0.3s; animation: pulse-green 2s infinite; }
+        @keyframes pulse-green { 0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7); } 70% { box-shadow: 0 0 0 15px rgba(37, 211, 102, 0); } 100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); } }
+
+        /* 4️⃣ SCROLL ANIMATION */
+        .reveal { opacity: 0; transform: translateY(50px); transition: 1s all ease; }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+
+        /* 1️⃣1️⃣ MOBILE RESPONSIVE */
+        @media (max-width: 768px) {
+            nav { min-height: 140px !important; }
+            .logo img { height: 100px !important; }
+            .hero h1 { font-size: 2.6rem; }
+            .nav-links { display: none; }
+            .hero-btns { flex-direction: column; }
+            .portfolio-grid, .process-grid, .services-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <nav>
+            <a href="#" class="logo">
+                <img src="https://i.ibb.co/WvsjLNZN/logo.png" alt="Apex Web Studio">
+            </a>
+            <div class="nav-links">
+                <a href="#services">Services</a>
+                <a href="#work">Work</a>
+                <a href="#pricing">Pricing</a>
+            </div>
+            <a href="https://wa.me/917597733534?text=Hi%20Apex%20Web%20Studio,%20I'd%20like%20to%20discuss%20a%20project." class="btn btn-secondary">Contact Us</a>
+        </nav>
+
+        <header class="hero">
+            <h1 class="reveal">Websites That Turn Hungry Visitors Into Customers.</h1>
+            <p class="reveal">High-performance websites for food brands. No commissions, no middleman, just direct growth for your business.</p>
+            
+            <div class="trust-badge reveal">
+                <i class="fas fa-shield-check"></i> Trusted by meal prep brands & restaurants.
+            </div>
+
+            <div class="hero-btns reveal">
+                <a href="#pricing" class="btn btn-primary">Claim Founding Offer</a>
+                <a href="#work" class="btn btn-secondary">View Showcase</a>
+            </div>
+        </header>
+
+        <section id="services">
+            <h2 class="section-title reveal">Our Expertise</h2>
+            <div class="services-grid">
+                <div class="service-card reveal">
+                    <i class="fas fa-laptop-code"></i>
+                    <h3>Website Design</h3>
+                    <p>Modern, mobile-ready designs built to make your brand look premium.</p>
+                </div>
+                <div class="service-card reveal">
+                    <i class="fab fa-whatsapp"></i>
+                    <h3>Direct Ordering</h3>
+                    <p>Custom WhatsApp engine for instant orders with zero sales commission.</p>
+                </div>
+                <div class="service-card reveal">
+                    <i class="fas fa-fighter-jet"></i>
+                    <h3>Speed Focused</h3>
+                    <p>Lightning fast load times to ensure you never lose a hungry customer.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="work">
+            <h2 class="section-title reveal">Recent Project Launches</h2>
+            <div class="portfolio-grid">
+                
+                <div class="portfolio-card reveal">
+                    <div class="portfolio-img">
+                        <img src="https://images.unsplash.com/photo-1547592166-23ac45744acd?w=800" alt="Laxmi Mess">
+                    </div>
+                    <div class="portfolio-info">
+                        <h3>Laxmi Mess & Tiffin</h3>
+                        <p style="color: var(--text-light); margin-bottom: 20px;">Premium ordering website for a local tiffin service brand.</p>
+                        <a href="https://laxmimess.netlify.app" target="_blank" class="portfolio-link">View Live Website &rarr;</a>
+                    </div>
+                </div>
+
+                <div class="portfolio-card reveal">
+                    <div class="portfolio-img">
+                        <img src="https://i.ibb.co/hkhHjkv/1000035321-Picsart-Ai-Image-Enhancer.jpg" alt="Khalsa Service Kota">
+                    </div>
+                    <div class="portfolio-info">
+                        <h3>Khalsa Service Kota</h3>
+                        <p style="color: var(--text-light); margin-bottom: 20px;">Community assistance portal built with a focus on local services.</p>
+                        <a href="https://akashsingh11ak11-art.github.io/Khalsa-service-in-kota-/services.html" target="_blank" class="portfolio-link">View Live Website &rarr;</a>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <section class="process reveal">
+            <h2 class="section-title">Agency Style Flow</h2>
+            <div class="process-grid">
+                <div class="step">
+                    <div class="step-num">01</div>
+                    <h3>Strategy Call</h3>
+                    <p>We plan your digital growth and ordering flow.</p>
+                </div>
+                <div class="step">
+                    <div class="step-num">02</div>
+                    <h3>Website Design</h3>
+                    <p>We build your premium brand identity.</p>
+                </div>
+                <div class="step">
+                    <div class="step-num">03</div>
+                    <h3>Launch & Grow</h3>
+                    <p>Your site goes live and starts receiving orders.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="pricing">
+            <div class="pricing-grid">
+                <div class="price-card reveal">
+                    <div style="background: var(--accent); color:#000; padding:5px 15px; border-radius:20px; font-weight:800; font-size:0.8rem; display:inline-block; margin-bottom:20px;">FOUNDING CLIENT DEAL</div>
+                    <h3 style="letter-spacing: 2px;">BUSINESS SETUP</h3>
+                    <div id="old-price" style="margin-top: 20px;">$299</div>
+                    <div class="price" id="current-price">$299</div>
+                    
+                    <ul style="list-style: none; text-align: left; margin-bottom: 30px; color: var(--text-light);">
+                        <li><i class="fas fa-check-circle" style="color: var(--accent); margin-right: 10px;"></i> Professional Menu Setup</li>
+                        <li><i class="fas fa-check-circle" style="color: var(--accent); margin-right: 10px;"></i> Direct WhatsApp Ordering</li>
+                        <li><i class="fas fa-check-circle" style="color: var(--accent); margin-right: 10px;"></i> 1 Year Free Support</li>
+                    </ul>
+
+                    <div class="coupon-box">
+                        <p style="font-size: 0.9rem; margin-bottom: 15px; color: var(--text-light); font-weight: 800;">ENTER VIP CODE</p>
+                        <div class="input-group">
+                            <input type="text" id="coupon" class="coupon-input" placeholder="CODE">
+                            <button onclick="applyCoupon()" class="btn btn-primary">Apply</button>
+                        </div>
+                        <p id="msg" style="margin-top: 20px; font-weight: 600; min-height: 25px;"></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="final-cta reveal" style="text-align: center;">
+            <h2 class="section-title">Ready to Grow Your Brand?</h2>
+            <a href="https://wa.me/917597733534?text=Hi%20Apex%20Web%20Studio,%20I'm%20ready%20to%20start%20my%20project!" class="btn btn-primary" style="padding: 20px 40px; font-size: 1.2rem;">Start Your Project Now</a>
+        </section>
+
+        <footer style="text-align: center; padding: 40px 0; color: #444; border-top: 1px solid #222;">
+            <p>&copy; 2026 Apex Web Studio | Kota, Rajasthan.</p>
+        </footer>
+    </div>
+
+    <a href="https://wa.me/917597733534?text=Hi%20Apex%20Web%20Studio,%20I'm%20messaging%20from%20your%20website." class="floating-wa"><i class="fab fa-whatsapp"></i></a>
+
+    <script>
+        // 9️⃣ COUPON SYSTEM LOGIC
+        function applyCoupon() {
+            let code = document.getElementById("coupon").value.trim().toUpperCase();
+            let price = document.getElementById("current-price");
+            let old = document.getElementById("old-price");
+            let msg = document.getElementById("msg");
+
+            if(code === "START49") {
+                price.innerText = "$49"; old.style.display = "block";
+                msg.innerText = "🚀 Founding Client Price Activated: $49!"; msg.style.color = "#00ff88";
+            } else if(code === "LAUNCH89") {
+                price.innerText = "$89"; old.style.display = "block";
+                msg.innerText = "⚡ Launch Offer Applied: $89!"; msg.style.color = "#00ff88";
+            } else if(code === "EARLY99") {
+                price.innerText = "$99"; old.style.display = "block";
+                msg.innerText = "🎉 VIP Early Client Discount: $99!"; msg.style.color = "#00ff88";
+            } else if(code === "CLIENT149") {
+                price.innerText = "$149"; old.style.display = "block";
+                msg.innerText = "💎 VIP Client Rate Applied: $149!"; msg.style.color = "#00ff88";
+            } else {
+                msg.innerText = "❌ Invalid or Expired Code"; msg.style.color = "#ff4444";
+            }
+        }
+
+        // 4️⃣ SCROLL REVEAL LOGIC
+        function reveal() {
+            var reveals = document.querySelectorAll(".reveal");
+            for (var i = 0; i < reveals.length; i++) {
+                var windowHeight = window.innerHeight;
+                var elementTop = reveals[i].getBoundingClientRect().top;
+                if (elementTop < windowHeight - 100) {
+                    reveals[i].classList.add("active");
+                }
+            }
+        }
+        window.addEventListener("scroll", reveal);
+        window.onload = reveal;
+    </script>
+</body>
+</html>
